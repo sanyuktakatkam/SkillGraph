@@ -2,12 +2,13 @@
 import os
 from dotenv import load_dotenv
 from google import genai
+import streamlit as st
 
-# Load environment variables
 load_dotenv()
 
-# Get Gemini API key
-API_KEY = os.getenv("GEMINI_API_KEY")
+
+API_KEY = st.secrets.get("GEMINI_API_KEY") or os.getenv("GEMINI_API_KEY")
+
 
 
 def get_gemini_response(user_message, detected_skills=None, chat_history=None):
